@@ -67,4 +67,4 @@ uint8_t usb_kbd_release(usb_device_t *dev) {
 }
 
 const usb_device_class_config_t usb_kbd_class = {
-  usb_kbd_init, usb_kbd_release, usb_kbd_poll };
+  USB_HID, usb_kbd_init, usb_kbd_release, usb_kbd_poll };

@@ -202,7 +202,7 @@ const static char *GetBootSequence(char *status) {
 
 const static char *GetFirmwareVersion(char *status) {
   extern const char firmwareVersion[];
-  siprintf(status, " Update FIRMWARE (%s)", firmwareVersion);
+  siprintf(status, " Update FW (%s)", firmwareVersion);
   return status;
 }
 

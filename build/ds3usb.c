@@ -230,7 +230,7 @@ static uint8_t usb_dsX_poll(usb_device_t *dev) {
 
 
 const usb_device_class_config_t usb_sony_ds3_class = {
-  usb_ds3_init, usb_dsX_release, usb_dsX_poll };
+  USB_HID, usb_ds3_init, usb_dsX_release, usb_dsX_poll };
 
 const usb_device_class_config_t usb_sony_ds4_class = {
-  usb_ds4_init, usb_dsX_release, usb_dsX_poll };
+  USB_HID, usb_ds4_init, usb_dsX_release, usb_dsX_poll };

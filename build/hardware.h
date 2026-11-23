@@ -62,6 +62,7 @@ unsigned long CheckTimer(unsigned long t);
 void WaitTimer(unsigned long time);
 
 // TODO MJ real time clock is present on RP2040 - needs to be synced with RTC on middleboard - no direct connection
+void InitRTTC(void);
 int GetRTTC();
 char GetRTC(unsigned char *d);
 char SetRTC(unsigned char *d);
@@ -84,7 +85,7 @@ unsigned char UserButton();
 
 // TODO MJ no DB9s unless routed
 void InitDB9();
-char GetDB9(char index, unsigned char *joy_map);
+char GetDB9(char index, uint16_t *joy_map);
 void DB9SetLegacy(uint8_t on);
 void JammaToDB9();
 

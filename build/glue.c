@@ -272,7 +272,13 @@ const char *GetHKMVersion() {
 
 
 
-const char firmwareVersion[] = "v" VERSION ARCH;
+#ifdef MISTUSB_BUILD_DATE
+#include "mistusb_build_date.h"
+#else
+#define FIRMWARE_VERSION_SUFFIX ""
+#endif
+
+const char firmwareVersion[] = "v" VERSION ARCH FIRMWARE_VERSION_SUFFIX;
 
 char *GetFirmwareVersion(char *name) {
   return (char *)firmwareVersion;

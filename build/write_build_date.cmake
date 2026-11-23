@@ -1,0 +1,8 @@
+string(TIMESTAMP build_date "%Y%m%d")
+set(header "#define FIRMWARE_VERSION_SUFFIX \"-${build_date}\"\n")
+if(EXISTS "${OUTPUT}")
+  file(READ "${OUTPUT}" previous_header)
+endif()
+if(NOT header STREQUAL previous_header)
+  file(WRITE "${OUTPUT}" "${header}")
+endif()

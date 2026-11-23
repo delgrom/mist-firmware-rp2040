@@ -8,12 +8,13 @@
 #include "usb.h"
 
 #include "drivers/jamma.h"
-#include "drivers/ps2.h"
 #include <pico/time.h>
+#include "drivers/ps2.h"
 #include "hardware/gpio.h"
 #include "usb/joymapping.h"
 #include "mist_cfg.h"
-#include "user_io.h"
+#include "state.h"
+#include "usb/joystick.h"
 
 // #define DEBUG
 #include "drivers/debug.h"
@@ -109,6 +110,10 @@ unsigned long CheckButton(void)
 void InitRTTC() {
 }
 
+RAMFUNC void delay_usec(unsigned int delay) {
+  busy_wait_us(delay);
+}
+
 int GetRTTC() {
   return time_us_64() / 1000;
 }
@@ -169,7 +174,7 @@ void InitDB9() {
 
 #define JOY_ALL   (JOY_RIGHT|JOY_LEFT|JOY_UP|JOY_DOWN|JOY_BTN1)
 
-char GetDB9(char index, unsigned char *joy_map) {
+char GetDB9(char index, uint16_t *joy_map) {
   char data = 0;
 
   if (!index) {
@@ -271,7 +276,7 @@ void KeypressJamma(uint16_t prev, uint16_t curr, uint16_t mask, uint8_t keyscan)
 }
 #endif
 
-char GetDB9(char index, unsigned char *joy_map) {
+char GetDB9(char index, uint16_t *joy_map) {
   uint32_t d = jamma_GetData(index);
   static uint16_t lastdb9[2];
   if (lastdb9[index] != d) {

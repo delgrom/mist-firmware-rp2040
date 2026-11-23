@@ -112,15 +112,20 @@ set(mistfirmwarecommon_src
   ../mist-firmware/fpga.c
   ../mist-firmware/hdd.c
   ../mist-firmware/idxfile.c
+  ../mist-firmware/idx_files.c
   ../mist-firmware/ikbd.c
   ../mist-firmware/ini_parser.c
   ../mist-firmware/menu-8bit.c
   ../mist-firmware/menu.c
+  ../mist-firmware/menu_info.c
   ../mist-firmware/menu-minimig.c
   ../mist-firmware/mist_cfg.c
+  ../mist-firmware/megacd.c
   ../mist-firmware/neocd.c
   ../mist-firmware/pcecd.c
+  ../mist-firmware/psx.c
   ../mist-firmware/settings.c
+  ../mist-firmware/serial_sink.c
   ../mist-firmware/state.c
   ../mist-firmware/swap.c
   ../mist-firmware/user_io.c
@@ -193,6 +198,13 @@ set(mistfirmware_opts_nousb
   "-Diprintf=printf"
 )
 
+set(mistfirmware_opts_cd
+  "-DHAVE_MEGACD"
+  "-DHAVE_PSX"
+  "-DCUE_MULTI_FILE"
+  "-DCUE_NAME_POOL=2048"
+)
+
 set(mistfirmware_opts_neptuno
   "-DMIST_ROOT=\"/\""
   "-DCOREEXT=\"RBF\""
@@ -221,7 +233,6 @@ set(mistfirmware_opts_ram
   "-DNO_FILE_INDEX"
   "-DNO_LOGO"
   "-DNO_HELP_TEXTS"
-  "-DHARDFILES=1"
   "-Diprintf=printf"
   "-DNO_CUSTOM_HELPTEXT"
 )
@@ -271,6 +282,7 @@ target_compile_options(mistfirmwareusb PUBLIC
   ${mistfirmware_opts_common}
   ${mistfirmware_opts_usb}
   ${mistfirmware_opts_neptuno}
+  ${mistfirmware_opts_cd}
 )
 
 # mist library
@@ -420,7 +432,6 @@ target_compile_options(mistram PUBLIC
   # ${picosynth_opts}
   ${mb1_opts}
   "-DNO_JAMMA"
-  "-DHARDFILES=1"
 )
 
 
@@ -632,6 +643,16 @@ target_link_libraries(mistusb
   tinyusb_board)
 target_include_directories(mistusb PUBLIC ../usbhost)
 target_include_directories(mistusb PUBLIC ../picosynth)
+add_custom_target(mistusb_build_date
+  COMMAND "${CMAKE_COMMAND}"
+    "-DOUTPUT=${CMAKE_CURRENT_BINARY_DIR}/mistusb_build_date.h"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/write_build_date.cmake"
+  BYPRODUCTS "${CMAKE_CURRENT_BINARY_DIR}/mistusb_build_date.h"
+  VERBATIM
+)
+add_dependencies(mistusb mistusb_build_date)
+target_include_directories(mistusb PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+target_compile_definitions(mistusb PRIVATE MISTUSB_BUILD_DATE)
 add_compile_options(-O2)
 pico_generate_pio_header(mistusb ../drivers/fpga.pio)
 pico_generate_pio_header(mistusb ../drivers/spi.pio)

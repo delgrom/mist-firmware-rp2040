@@ -67,6 +67,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "FatFs/diskio.h"
 #include "mistmain.h"
 #include "settings.h"
+#include "data_io.h"
+#include "idx_files.h"
+#include "menu-8bit.h"
+#include "serial_sink.h"
+#include "snes.h"
+#include "zx_col.h"
 
 #include "drivers/fifo.h"
 #include "drivers/ipc.h"
@@ -199,6 +205,13 @@ int mist_init() {
     uint8_t mmc_ok = 0;
 
     DISKLED_ON;
+
+    data_io_init();
+    page_plugin_init();
+    idx_files_init();
+    snes_init();
+    zx_init();
+    serial_sink_init();
 
 #if !defined(MB2) && defined(PS2WAKEUP)
     ps2_AttemptDetect(GPIO_PS2_CLK2, GPIO_PS2_DATA2);
