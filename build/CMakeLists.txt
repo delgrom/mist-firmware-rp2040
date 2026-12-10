@@ -277,13 +277,18 @@ target_compile_options(mistfirmwareusbxilinx PUBLIC
 )
 
 # mist USB library
-add_library(mistfirmwareusb STATIC ${mistfirmware_src} ${mistfirmwareusb_src})
+add_library(mistfirmwareusb STATIC
+  ${mistfirmware_src}
+  ${mistfirmwareusb_src}
+  ../mist-firmware/msu1.c
+)
 target_compile_options(mistfirmwareusb PUBLIC
   ${mistfirmware_opts_common}
   ${mistfirmware_opts_usb}
   ${mistfirmware_opts_neptuno}
   ${mistfirmware_opts_cd}
 )
+target_compile_definitions(mistfirmwareusb PUBLIC HAVE_SNES_MSU1)
 
 # mist library
 add_library(mistfirmwarezx1 STATIC ${mistfirmware_src})
