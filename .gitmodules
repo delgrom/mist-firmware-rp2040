@@ -1,3 +1,4 @@
 [submodule "mist-firmware"]
 	path = mist-firmware
 	url = https://github.com/delgrom/mist-firmware.git
+	branch = ZXMicroJack
