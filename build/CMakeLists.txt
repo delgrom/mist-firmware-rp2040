@@ -281,6 +281,8 @@ add_library(mistfirmwareusb STATIC
   ${mistfirmware_src}
   ${mistfirmwareusb_src}
   ../mist-firmware/msu1.c
+  ../mist-firmware/cd32.c
+  ../mist-firmware/akiko_drive.c
 )
 target_compile_options(mistfirmwareusb PUBLIC
   ${mistfirmware_opts_common}
@@ -288,7 +290,7 @@ target_compile_options(mistfirmwareusb PUBLIC
   ${mistfirmware_opts_neptuno}
   ${mistfirmware_opts_cd}
 )
-target_compile_definitions(mistfirmwareusb PUBLIC HAVE_SNES_MSU1)
+target_compile_definitions(mistfirmwareusb PUBLIC HAVE_SNES_MSU1 HAVE_CD32 CD32_SHARED_BUFFERS)
 
 # mist library
 add_library(mistfirmwarezx1 STATIC ${mistfirmware_src})

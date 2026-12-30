@@ -53,6 +53,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "fdd.h"
 #include "hdd.h"
 #include "config.h"
+#include "cd32.h"
 #include "menu.h"
 #include "user_io.h"
 #include "arc_file.h"
@@ -123,6 +124,9 @@ void HandleFpga(void) {
   
   HandleFDD(c1, c2);
   HandleHDD(c1, c2, 1);
+#ifdef HAVE_CD32
+  cd32_poll();
+#endif
   
   UpdateDriveStatus();
 }
